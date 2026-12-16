@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scoopy: galeri foto rasa es krim</title>
+  <meta name="description" content="Scoopy adalah galeri untuk berbagi foto rasa es krim favoritmu. Unggah foto, beri bintang, dan temukan rasa baru.">
+  <meta name="theme-color" content="#ffd3e7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Scoopy: galeri foto rasa es krim">
+  <meta property="og:description" content="Bagikan foto es krim favoritmu dan lihat rasa mana yang paling disukai.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Font: Shrikhand (judul) dan Figtree (isi). Hapus 3 baris ini jika ingin memakai font bawaan perangkat. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Shrikhand&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#galeri">Lewati ke galeri</a>
+
+  <!-- Sprite ikon: dipakai lewat <use href="#i-..."> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.4C6.2 16.4 3 13.2 3 9.3 3 6.7 5 5 7.3 5c1.8 0 3.3.9 4.7 2.9C13.4 5.9 14.9 5 16.7 5 19 5 21 6.7 21 9.3c0 3.9-3.2 7.1-9 11.1z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12h9.4l.8-12M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Scoopy, kembali ke atas">
+        <img src="favicon.svg" alt="" width="38" height="38">
+        <span>Scoopy</span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#galeri">Galeri</a>
+        <a href="#bagikan">Bagikan</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#bagikan">
+        <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
+        Unggah foto
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title">Bagikan foto es krim favoritmu</h1>
+          <p class="lead">Unggah fotonya, ceritakan rasanya, lalu lihat rasa mana yang paling banyak disukai orang lain.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#bagikan">Bagikan fotomu</a>
+            <a class="btn btn-ghost btn-lg" href="#galeri">Lihat galeri</a>
+          </div>
+          <p class="hero-note">
+            <b id="stat-photos">0</b> foto dari <b id="stat-flavors">0</b> rasa sudah dibagikan,
+            dan <b id="stat-likes">0</b> kali disukai.
+          </p>
+        </div>
+
+        <div class="hero-art">
+          <svg class="hero-svg" viewBox="0 0 420 500" role="img" aria-label="Es krim dua scoop: biru muda di atas, pink di bawah, dengan ceri di puncaknya">
+            <defs>
+              <linearGradient id="h-cone" x1="0" x2="1">
+                <stop offset="0" stop-color="#f9d291"/><stop offset=".55" stop-color="#eeb468"/><stop offset="1" stop-color="#d89849"/>
+              </linearGradient>
+              <pattern id="h-waffle" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path d="M0 0H22M0 0V22" fill="none" stroke="#c88434" stroke-width="2.4" opacity=".45"/>
+              </pattern>
+              <radialGradient id="h-pink" cx=".35" cy=".28" r=".85">
+                <stop offset="0" stop-color="#ffe3ef"/><stop offset=".5" stop-color="#ffb3d3"/><stop offset="1" stop-color="#f58fba"/>
+              </radialGradient>
+              <radialGradient id="h-blue" cx=".35" cy=".28" r=".85">
+                <stop offset="0" stop-color="#e9f6ff"/><stop offset=".5" stop-color="#b2defc"/><stop offset="1" stop-color="#86c3f0"/>
+              </radialGradient>
+              <path id="h-spark" d="M0 -12Q0 0 12 0Q0 0 0 12Q0 0 -12 0Q0 0 0 -12Z"/>
+            </defs>
+
+            <!-- latar -->
+            <circle cx="210" cy="262" r="186" fill="#fff" opacity=".42"/>
+            <circle cx="210" cy="262" r="186" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round" opacity=".9"/>
+            <use href="#h-spark" transform="translate(64 118)" fill="#fff"/>
+            <use href="#h-spark" transform="translate(352 96) scale(.75)" fill="#fff"/>
+            <use href="#h-spark" transform="translate(348 352) scale(1.1)" fill="#fff"/>
+            <use href="#h-spark" transform="translate(76 398) scale(.7)" fill="#fff"/>
+            <ellipse cx="210" cy="482" rx="54" ry="8" fill="#7f93c4" opacity=".25"/>
+
+            <!-- kerucut wafel -->
+            <g class="plop p-cone">
+              <path d="M140 275 L280 275 L210 470 Z" fill="url(#h-cone)"/>
+              <path d="M140 275 L280 275 L210 470 Z" fill="url(#h-waffle)"/>
+              <rect x="134" y="270" width="152" height="16" rx="8" fill="#f3c47e"/>
+            </g>
+
+            <!-- scoop pink (bawah) -->
+            <g class="plop p-bottom">
+              <path d="M137.1 278A80 80 0 1 1 282.9 278L287 281A12.83 12.83 0 0 1 261.3 281A12.83 12.83 0 0 1 235.7 281A12.83 12.83 0 0 1 210 281A12.83 12.83 0 0 1 184.3 281A12.83 12.83 0 0 1 158.7 281A12.83 12.83 0 0 1 133 281Z" fill="url(#h-pink)"/>
+              <ellipse cx="172" cy="214" rx="24" ry="12" fill="#fff" opacity=".4" transform="rotate(-28 172 214)"/>
+            </g>
+
+            <!-- scoop biru muda (atas) + taburan -->
+            <g class="plop p-top">
+              <ellipse cx="210" cy="196" rx="62" ry="12" fill="#f08ab5" opacity=".42"/>
+              <path d="M151.9 185A64 64 0 1 1 268.1 185L273 188A10.5 10.5 0 0 1 252 188A10.5 10.5 0 0 1 231 188A10.5 10.5 0 0 1 210 188A10.5 10.5 0 0 1 189 188A10.5 10.5 0 0 1 168 188A10.5 10.5 0 0 1 147 188Z" fill="url(#h-blue)"/>
+              <ellipse cx="181" cy="122" rx="19" ry="10" fill="#fff" opacity=".45" transform="rotate(-30 181 122)"/>
+              <rect x="-6" y="-2" width="12" height="4" rx="2" fill="#ff7fb1" transform="translate(176 128) rotate(20)"/>
+              <rect x="-6" y="-2" width="12" height="4" rx="2" fill="#fff" transform="translate(196 114) rotate(-40)"/>
+              <rect x="-6" y="-2" width="12" height="4" rx="2" fill="#ffd166" transform="translate(223 112) rotate(60)"/>
+              <rect x="-6" y="-2" width="12" height="4" rx="2" fill="#ff7fb1" transform="translate(246 128) rotate(10)"/>
+              <rect x="-6" y="-2" width="12" height="4" rx="2" fill="#fff" transform="translate(165 148) rotate(70)"/>
+              <rect x="-6" y="-2" width="12" height="4" rx="2" fill="#b79cff" transform="translate(188 136) rotate(100)"/>
+              <rect x="-6" y="-2" width="12" height="4" rx="2" fill="#ff7fb1" transform="translate(213 128) rotate(30)"/>
+              <rect x="-6" y="-2" width="12" height="4" rx="2" fill="#fff" transform="translate(236 144) rotate(120)"/>
+              <rect x="-6" y="-2" width="12" height="4" rx="2" fill="#ff7fb1" transform="translate(255 152) rotate(80)"/>
+              <rect x="-6" y="-2" width="12" height="4" rx="2" fill="#ffd166" transform="translate(174 166) rotate(-20)"/>
+              <rect x="-6" y="-2" width="12" height="4" rx="2" fill="#ff7fb1" transform="translate(200 156) rotate(50)"/>
+              <rect x="-6" y="-2" width="12" height="4" rx="2" fill="#fff" transform="translate(228 164) rotate(-60)"/>
+            </g>
+
+            <!-- ceri -->
+            <g class="plop p-cherry">
+              <path d="M210 74Q220 48 242 40" fill="none" stroke="#7a5a3c" stroke-width="3.4" stroke-linecap="round"/>
+              <circle cx="210" cy="88" r="15" fill="#ff4f7d"/>
+              <circle cx="204" cy="82" r="4.5" fill="#fff" opacity=".6"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Galeri ===== -->
+    <section class="section" id="galeri" aria-labelledby="galeri-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="galeri-title">Galeri rasa</h2>
+          <p class="muted">Pilih rasa di etalase, cari dengan kata kunci, atau urutkan sesuai selera.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <label class="sr-only" for="search">Cari foto</label>
+            <input id="search" type="search" placeholder="Cari rasa, nama, atau tempat" autocomplete="off">
+          </div>
+          <div class="sort">
+            <label for="sort">Urutkan</label>
+            <select id="sort">
+              <option value="terbaru">Terbaru</option>
+              <option value="populer">Terpopuler</option>
+              <option value="rating">Rating tertinggi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tubs" id="tubs" role="group" aria-label="Filter rasa"></div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+
+        <div class="masonry" id="gallery"></div>
+
+        <div class="empty" id="empty" hidden>
+          <img src="favicon.svg" alt="" width="72" height="72">
+          <h3>Belum ada foto yang cocok</h3>
+          <p>Coba kata kunci atau rasa lain, atau bagikan foto pertamamu.</p>
+          <a class="btn btn-primary" href="#bagikan">Bagikan fotomu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Bagikan ===== -->
+    <section class="section" id="bagikan" aria-labelledby="bagikan-title">
+      <div class="container">
+        <div class="share-card">
+          <div class="share-intro">
+            <h2 id="bagikan-title">Bagikan rasa favoritmu</h2>
+            <p class="muted">Pilih foto, ceritakan rasanya, lalu fotomu langsung muncul di galeri.</p>
+          </div>
+
+          <form id="share-form" class="share-form" autocomplete="off">
+            <div class="share-photo">
+              <input class="sr-only" type="file" id="photo" accept="image/*">
+              <label for="photo" class="dropzone" id="dropzone" data-state="empty">
+                <img id="dz-img" alt="Pratinjau foto yang dipilih" hidden>
+                <span class="dz-empty">
+                  <svg class="icon icon-xl" aria-hidden="true"><use href="#i-camera"/></svg>
+                  <strong>Seret foto ke sini</strong>
+                  <span>atau pilih dari perangkatmu</span>
+                  <small>JPG, PNG, atau WEBP, maksimal 10 MB</small>
+                </span>
+                <span class="dz-change">Ganti foto</span>
+              </label>
+              <p class="form-error" id="photo-error" role="alert" hidden></p>
+              <button type="button" class="link-btn" id="photo-remove" hidden>Hapus pilihan foto</button>
+            </div>
+
+            <div class="share-fields">
+              <div class="field">
+                <label for="author">Nama kamu</label>
+                <input id="author" name="author" type="text" maxlength="30" required placeholder="Misalnya Nadia">
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="flavor">Rasa</label>
+                  <select id="flavor" name="flavor" required></select>
+                </div>
+                <div class="field" id="custom-flavor-field" hidden>
+                  <label for="custom-flavor">Nama rasa</label>
+                  <input id="custom-flavor" name="customFlavor" type="text" maxlength="30" placeholder="Misalnya Pandan keju">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="place">Tempat beli <span class="opt">(boleh dikosongkan)</span></label>
+                <input id="place" name="place" type="text" maxlength="40" placeholder="Misalnya Kedai Awan Manis">
+              </div>
+
+              <fieldset class="field rating-field">
+                <legend>Penilaian</legend>
+                <div class="stars-input">
+                  <input type="radio" name="rating" id="r5" value="5" checked>
+                  <label for="r5" title="5 bintang"><span class="sr-only">5 bintang</span><span aria-hidden="true">★</span></label>
+                  <input type="radio" name="rating" id="r4" value="4">
+                  <label for="r4" title="4 bintang"><span class="sr-only">4 bintang</span><span aria-hidden="true">★</span></label>
+                  <input type="radio" name="rating" id="r3" value="3">
+                  <label for="r3" title="3 bintang"><span class="sr-only">3 bintang</span><span aria-hidden="true">★</span></label>
+                  <input type="radio" name="rating" id="r2" value="2">
+                  <label for="r2" title="2 bintang"><span class="sr-only">2 bintang</span><span aria-hidden="true">★</span></label>
+                  <input type="radio" name="rating" id="r1" value="1">
+                  <label for="r1" title="1 bintang"><span class="sr-only">1 bintang</span><span aria-hidden="true">★</span></label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="caption">Ceritakan rasanya <span class="opt">(boleh dikosongkan)</span></label>
+                <textarea id="caption" name="caption" rows="3" maxlength="200" placeholder="Manis, segar, atau bikin nagih?"></textarea>
+                <small class="counter"><span id="caption-count">0</span> dari 200 karakter</small>
+              </div>
+
+              <button class="btn btn-primary btn-lg" type="submit" id="submit-btn">Bagikan ke galeri</button>
+
+              <div class="storage">
+                <div class="meter" id="storage-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="storage-text">
+                  <span id="storage-fill"></span>
+                </div>
+                <p class="hint" id="storage-text"></p>
+              </div>
+              <p class="hint">Fotomu disimpan di browser perangkat ini saja dan tidak dikirim ke server mana pun.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Scoopy &copy; <span id="year">2026</span>. Dibuat dengan banyak rasa dan sedikit warna pastel.</p>
+      <p class="footer-links">
+        <button type="button" class="link-btn" id="clear-mine">Hapus semua unggahanku</button>
+        <a href="#top">Kembali ke atas</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===== Lightbox ===== -->
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lb-title">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Tutup">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+
+    <div class="lb-media">
+      <img id="lb-img" alt="">
+      <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Foto sebelumnya">
+        <svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>
+      </button>
+      <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Foto berikutnya">
+        <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+      </button>
+    </div>
+
+    <div class="lb-info">
+      <p class="lb-flavor"><span class="dot" id="lb-dot"></span><span id="lb-flavor"></span></p>
+      <h2 id="lb-title"></h2>
+      <p class="stars" id="lb-rating" role="img"></p>
+      <p class="lb-caption" id="lb-caption"></p>
+
+      <dl class="lb-facts">
+        <div><dt>Oleh</dt><dd id="lb-by"></dd></div>
+        <div id="lb-place-row"><dt>Tempat</dt><dd id="lb-place"></dd></div>
+        <div><dt>Waktu</dt><dd id="lb-time"></dd></div>
+      </dl>
+
+      <p class="lb-badge" id="lb-badge"></p>
+
+      <div class="lb-actions">
+        <button type="button" class="like like-lg" id="lb-like" data-like="" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+          <span class="sr-only">Suka</span><span class="count">0</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="lb-share">
+          <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+          <span>Kirim ke teman</span>
+        </button>
+        <button type="button" class="btn btn-danger btn-sm" id="lb-delete" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>
+          Hapus foto
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>
